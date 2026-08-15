@@ -13,7 +13,11 @@ import webbrowser
 import os
 import tempfile
 
-DB_PATH = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "credit_risk.db")
 
 
 def load_data(db_path):
@@ -796,9 +800,8 @@ def main():
     print("Building dashboard...")
     html = build_html(data)
 
-    # Write to a temp file and open in browser
-    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                               "dashboard.html")
+    # Write to outputs/ and open in browser
+    output_path = os.path.join(OUTPUT_DIR, "dashboard.html")
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html)
 

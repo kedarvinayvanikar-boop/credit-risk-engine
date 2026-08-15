@@ -16,6 +16,7 @@ Outputs
   stress_summary.csv       — portfolio comparison table
 """
 
+import os
 import json
 import sqlite3
 import numpy as np
@@ -26,7 +27,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.gridspec import GridSpec
 
-DB_PATH     = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH     = os.path.join(DATA_DIR, "credit_risk.db")
 STATE_ORDER = ["A", "B", "C", "D", "Default"]
 N_STATES    = len(STATE_ORDER)
 DEFAULT_COL = 4
@@ -324,7 +329,7 @@ def make_report(df: pd.DataFrame,
         color="white", fontsize=14, fontweight="bold", y=0.975
     )
 
-    plt.savefig("final_report.png", dpi=160, bbox_inches="tight",
+    plt.savefig(os.path.join(OUTPUT_DIR, "final_report.png"), dpi=160, bbox_inches="tight",
                 facecolor=fig.get_facecolor())
     plt.close()
     print("  Saved final_report.png")
@@ -451,8 +456,8 @@ def main():
     conn.commit()
     conn.close()
 
-    summary.to_csv("stress_summary.csv", index=False)
-    df[out_cols].to_csv("stress_results.csv", index=False)
+    summary.to_csv(os.path.join(OUTPUT_DIR, "stress_summary.csv"), index=False)
+    df[out_cols].to_csv(os.path.join(OUTPUT_DIR, "stress_results.csv"), index=False)
 
     print("  Saved: stress_results table, stress_summary.csv, stress_results.csv")
     print("\n✓ Project complete. All steps finished.")

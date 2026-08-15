@@ -13,12 +13,17 @@ Math: row-stochastic matrix where
   - Default row = [0, 0, 0, 0, 1]  (absorbing)
 """
 
+import os
 import sqlite3
 import json
 import numpy as np
 import pandas as pd
 
-DB_PATH    = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH    = os.path.join(DATA_DIR, "credit_risk.db")
 STATE_ORDER = ["A", "B", "C", "D", "Default"]
 N_STATES    = len(STATE_ORDER)
 STATE_INDEX = {s: i for i, s in enumerate(STATE_ORDER)}
@@ -241,7 +246,7 @@ def main():
         index=[f"from_{s}" for s in STATE_ORDER],
         columns=[f"to_{s}" for s in STATE_ORDER]
     )
-    matrix_df.to_csv("transition_matrix.csv")
+    matrix_df.to_csv(os.path.join(OUTPUT_DIR, "transition_matrix.csv"))
     print("  Exported transition_matrix.csv")
 
     print("\n✓ Matrix estimation complete.")

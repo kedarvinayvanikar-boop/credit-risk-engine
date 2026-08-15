@@ -79,7 +79,7 @@
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/kedar-vanikar/credit-risk-engine.git
+git clone https://github.com/kedarvinayvanikar-boop/credit-risk-engine.git
 cd credit-risk-engine
 
 # 2. Install dependencies
@@ -101,6 +101,7 @@ credit-risk-engine/
 ├── run_all.py                        ← run everything in one command
 ├── requirements.txt
 ├── .gitignore
+├── LICENSE
 │
 ├── src/
 │   ├── 01_generate_portfolio.py      ← synthetic data generation
@@ -113,10 +114,10 @@ credit-risk-engine/
 │   ├── 08_stress_and_report.py       ← recession stress + plots
 │   └── 09_dashboard.py               ← interactive browser dashboard
 │
-├── schema/
-│   ├── borrower_features.sql
-│   ├── borrower_states.sql
-│   ├── borrower_transitions.sql
+├── schema/                            ← reference SQL (views mirroring the
+│   ├── borrower_features.sql            Python pipeline's logic; not executed
+│   ├── borrower_states.sql              at runtime — table creation happens
+│   ├── borrower_transitions.sql         inline in 01_generate_portfolio.py)
 │   ├── transition_matrix.sql
 │   └── expected_loss.sql
 │
@@ -186,6 +187,12 @@ stress_results               ← baseline vs recession comparison
 | Near-prime | No | 0.45 | Moderate risk, unsecured |
 | Subprime | Yes | 0.50 | High-risk, collateral worth less |
 | Subprime | No | 0.65 | High-risk, nothing to recover |
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ---
 

@@ -18,12 +18,17 @@ Markov assumption
   This is what makes P^12 valid as a 12-month projection.
 """
 
+import os
 import json
 import sqlite3
 import numpy as np
 import pandas as pd
 
-DB_PATH     = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH     = os.path.join(DATA_DIR, "credit_risk.db")
 STATE_ORDER = ["A", "B", "C", "D", "Default"]
 STATE_INDEX = {s: i for i, s in enumerate(STATE_ORDER)}
 DEFAULT_COL = 4   # column index of Default in the matrix
@@ -270,7 +275,7 @@ def main():
 
     print("\n[5/5] Saving...")
     save_pd(df, M12, DB_PATH)
-    df.to_csv("borrower_pd.csv", index=False)
+    df.to_csv(os.path.join(OUTPUT_DIR, "borrower_pd.csv"), index=False)
     print("  Exported borrower_pd.csv")
 
     print("\n✓ PD projection complete.")

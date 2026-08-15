@@ -10,11 +10,16 @@ EL_i = PD_i × LGD_i × EAD_i
   LGD = assigned by segment + secured_flag (see LGD_RULES below)
 """
 
+import os
 import sqlite3
 import pandas as pd
 import numpy as np
 
-DB_PATH = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "credit_risk.db")
 
 # ── LGD rules — loss severity by segment and collateral ──────────────────────
 # Key: (segment, secured_flag)   Value: LGD fraction
@@ -233,7 +238,7 @@ def main():
 
     print("\n[4/4] Saving...")
     save(df, DB_PATH)
-    df.to_csv("expected_loss.csv", index=False)
+    df.to_csv(os.path.join(OUTPUT_DIR, "expected_loss.csv"), index=False)
     print("  Exported expected_loss.csv")
     print("\n✓ Expected loss computation complete.")
     print("  New table: expected_loss\n")

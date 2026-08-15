@@ -20,6 +20,7 @@ Design decisions
   - Random seed fixed at 42 for full reproducibility
 """
 
+import os
 import sqlite3
 import random
 import math
@@ -27,6 +28,14 @@ from datetime import date, timedelta
 from dateutil.relativedelta import relativedelta
 import pandas as pd
 import numpy as np
+
+# ── Paths ───────────────────────────────────────────────────────────────────────
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "credit_risk.db")
 
 # ── Reproducibility ────────────────────────────────────────────────────────────
 SEED = 42
@@ -310,7 +319,7 @@ def simulate_trajectory(borrower: dict, n_months: int, start: date) -> list[dict
 
 def load_to_sqlite(df_borrowers: pd.DataFrame,
                    df_metrics:   pd.DataFrame,
-                   db_path:      str = "credit_risk.db") -> None:
+                   db_path:      str = DB_PATH) -> None:
     """Create schema and load both DataFrames into SQLite."""
     conn = sqlite3.connect(db_path)
     cur  = conn.cursor()
@@ -356,7 +365,7 @@ def load_to_sqlite(df_borrowers: pd.DataFrame,
 # VALIDATION QUERIES
 # ══════════════════════════════════════════════════════════════════════════════
 
-def run_validation(db_path: str = "credit_risk.db") -> dict:
+def run_validation(db_path: str = DB_PATH) -> dict:
     """Run data quality checks and return a dict of results."""
     conn = sqlite3.connect(db_path)
 
@@ -468,19 +477,19 @@ def main():
 
     # 3. Load to SQLite
     print("[3/4] Loading into SQLite (credit_risk.db)...")
-    load_to_sqlite(df_borrowers, df_metrics, "credit_risk.db")
+    load_to_sqlite(df_borrowers, df_metrics, DB_PATH)
 
     # 4. Export CSVs
     print("[4/4] Exporting CSVs...")
-    df_borrowers.to_csv("borrowers.csv", index=False)
-    df_metrics.to_csv("borrower_monthly_metrics.csv", index=False)
+    df_borrowers.to_csv(os.path.join(OUTPUT_DIR, "borrowers.csv"), index=False)
+    df_metrics.to_csv(os.path.join(OUTPUT_DIR, "borrower_monthly_metrics.csv"), index=False)
 
     # 5. Validation report
     print("\n" + "=" * 60)
     print("VALIDATION REPORT")
     print("=" * 60)
 
-    v = run_validation("credit_risk.db")
+    v = run_validation(DB_PATH)
 
     print(f"\n  Borrowers:              {v['n_borrowers']:>8,}")
     print(f"  Borrower-month rows:    {v['n_metric_rows']:>8,}")

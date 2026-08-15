@@ -15,10 +15,15 @@ State hierarchy (most to least severe — order is load-bearing):
   A        otherwise
 """
 
+import os
 import sqlite3
 import pandas as pd
 
-DB_PATH = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "credit_risk.db")
 
 # ── State ordering — used for matrix math in the next step ────────────────────
 STATE_ORDER = ["A", "B", "C", "D", "Default"]
@@ -233,7 +238,7 @@ def main():
 
     print("\n[4/4] Saving...")
     save_states(df, DB_PATH)
-    df.to_csv("borrower_states.csv", index=False)
+    df.to_csv(os.path.join(OUTPUT_DIR, "borrower_states.csv"), index=False)
     print("  Exported borrower_states.csv")
 
     print("\n✓ State assignment complete.")

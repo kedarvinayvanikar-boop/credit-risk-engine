@@ -12,12 +12,17 @@ Key pandas concept: groupby + shift(-1)
   with this month's row — producing the (from, to) pair.
 """
 
+import os
 import sqlite3
 import pandas as pd
 from dateutil.relativedelta import relativedelta
 from datetime import datetime
 
-DB_PATH = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "credit_risk.db")
 STATE_ORDER = ["A", "B", "C", "D", "Default"]
 STATE_INDEX = {s: i for i, s in enumerate(STATE_ORDER)}
 
@@ -223,7 +228,7 @@ def main():
 
     print("\n[4/4] Saving...")
     save_transitions(df_trans, DB_PATH)
-    df_trans.to_csv("borrower_transitions.csv", index=False)
+    df_trans.to_csv(os.path.join(OUTPUT_DIR, "borrower_transitions.csv"), index=False)
     print("  Exported borrower_transitions.csv")
 
     print("\n✓ Transition building complete.")

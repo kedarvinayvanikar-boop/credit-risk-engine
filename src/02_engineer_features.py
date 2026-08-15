@@ -16,11 +16,16 @@ Features computed
   repeat_missed_flag    = 1 if missed_payment_count >= 2
 """
 
+import os
 import sqlite3
 import pandas as pd
 import numpy as np
 
-DB_PATH = "credit_risk.db"
+ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR   = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+DB_PATH = os.path.join(DATA_DIR, "credit_risk.db")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -265,7 +270,7 @@ def main():
 
     print("\n[4/4] Saving...")
     save_features(df_features, DB_PATH)
-    df_features.to_csv("borrower_features.csv", index=False)
+    df_features.to_csv(os.path.join(OUTPUT_DIR, "borrower_features.csv"), index=False)
     print("  Exported borrower_features.csv")
 
     print("\n✓ Feature engineering complete.")
